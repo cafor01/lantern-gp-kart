@@ -7,239 +7,346 @@
 <script type="module" src="./js/main.js"></script>
 <link rel="icon" href="data:,">
 <style>
-:root{--ink:#0a1020;--panel:rgba(9,15,30,0.84);--panel-solid:#0c1528;--gold:#ffd166;--gold-soft:#ffe9b0;--cream:#fff5e1;--red:#ef3b4a;--amber:#ffb703;--cyan:#29d9ff;--font-display:"Trebuchet MS","Segoe UI",system-ui,-apple-system,sans-serif;--font-body:"Segoe UI","Trebuchet MS",system-ui,sans-serif}
-*{box-sizing:border-box}
-html,body{margin:0;height:100%;overflow:hidden;background:#070d1a;color:var(--cream);font-family:var(--font-body);-webkit-font-smoothing:antialiased;user-select:none;-webkit-user-select:none}
-button{font-family:inherit;color:inherit}
-#stage{position:fixed;inset:0;overflow:hidden}
-#game{position:absolute;inset:0;width:100%;height:100%;display:block;background:#081120}
-.hidden{display:none !important}
-.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-#hud{position:absolute;inset:0;pointer-events:none;font-family:var(--font-display)}
-.panel{background:var(--panel);border:1.5px solid rgba(255,209,102,0.55);border-radius:16px;box-shadow:0 8px 26px rgba(2,6,14,0.45),inset 0 1px 0 rgba(255,255,255,0.08);backdrop-filter:blur(2px)}
-.sub{font-size:12px;letter-spacing:0.14em;text-transform:uppercase;color:rgba(255,233,176,0.72);font-weight:700}
-#hud-left{position:absolute;left:20px;top:18px;padding:10px 18px 11px;min-width:196px}
-.lap-line{display:flex;align-items:baseline;gap:10px}
-.lap-line .cap{font-size:19px;font-weight:900;letter-spacing:0.16em;color:var(--gold)}
-#lap-value{font-size:48px;line-height:1;font-weight:900;font-style:italic;color:var(--cream);text-shadow:0 3px 0 rgba(0,0,0,0.45);font-variant-numeric:tabular-nums}
-.timer-line{display:flex;align-items:center;gap:8px;margin-top:2px}
-#timer{font-size:23px;font-weight:800;color:#fff;font-variant-numeric:tabular-nums;letter-spacing:0.04em;text-shadow:0 2px 0 rgba(0,0,0,0.5)}
-#lap-best{margin-top:2px;font-size:11px;color:rgba(255,233,176,0.68)}
-#lap-value.pulse{animation:lapPulse 0.5s ease-out}
-@keyframes lapPulse{0%{color:var(--gold);transform:scale(1.22)}
-100%{color:var(--cream);transform:scale(1)}
-}
-#hud-center{position:absolute;left:50%;top:16px;transform:translateX(-50%);padding:8px 26px 9px;text-align:center}
-.pos-row{display:flex;align-items:baseline;justify-content:center;gap:7px}
-#position-value{font-size:50px;line-height:1;font-weight:900;font-style:italic;color:var(--gold);text-shadow:0 3px 0 rgba(0,0,0,0.45),0 0 18px rgba(255,180,70,0.35)}
-.pos-of{font-size:22px;font-weight:800;color:rgba(255,245,225,0.78)}
-#position-sub{margin-top:1px;font-size:11px}
-#hud-right{position:absolute;right:20px;top:18px;display:flex;flex-direction:column;align-items:flex-end;gap:8px}
-.item-panel{padding:9px 13px 10px;display:flex;flex-direction:column;gap:7px}
-#item-card{display:flex;align-items:center;gap:11px;min-width:244px}
-#item-icon{width:72px;height:72px;flex:0 0 72px;border-radius:13px;background:radial-gradient(circle at 50% 45%,rgba(255,196,92,0.28),rgba(10,16,32,0.9) 70%);border:1.5px solid rgba(255,209,102,0.45)}
-.item-meta{display:flex;flex-direction:column;gap:3px;min-width:152px}
-#item-name{font-size:21px;font-weight:900;letter-spacing:0.02em;color:#fff;line-height:1.05;text-shadow:0 2px 0 rgba(0,0,0,0.45)}
-#item-name.rolling{color:var(--gold)}
-#item-hint{font-size:11px;letter-spacing:0.08em;color:rgba(255,233,176,0.75)}
-.roll-bar{height:6px;border-radius:99px;background:rgba(255,255,255,0.10);overflow:hidden}
-#item-roll-fill{display:block;height:100%;width:0%;border-radius:99px;background:linear-gradient(90deg,var(--amber),#fff1b8);transition:width 0.05s linear}
-.mini-buttons{display:flex;gap:7px;pointer-events:auto}
-.chip-btn{pointer-events:auto;cursor:pointer;border-radius:999px;padding:6px 12px;font-size:12px;font-weight:800;letter-spacing:0.1em;background:rgba(9,15,30,0.86);color:var(--gold-soft);border:1.5px solid rgba(255,209,102,0.5);box-shadow:0 3px 10px rgba(0,0,0,0.35);transition:transform 0.08s ease,background 0.12s ease}
-.chip-btn:hover{background:rgba(34,48,78,0.92)}
-.chip-btn:active,.chip-btn.down{transform:translateY(1px) scale(0.97);background:rgba(255,209,102,0.22)}
-.minimap-panel{position:absolute;right:20px;bottom:18px;padding:8px 9px 7px}
-#minimap{display:block;width:232px;height:160px;border-radius:9px;background:rgba(5,10,20,0.55)}
-.minimap-cap{margin-top:4px;text-align:center;font-size:10px;font-weight:800;letter-spacing:0.2em;color:rgba(255,233,176,0.72)}
-#controls{position:absolute;left:20px;bottom:18px;display:flex;align-items:flex-end;gap:8px;pointer-events:auto}
-.ctrl-btn{pointer-events:auto;cursor:pointer;width:54px;height:54px;border-radius:15px;background:rgba(10,17,34,0.88);color:var(--gold-soft);border:2px solid rgba(255,209,102,0.75);font-size:19px;font-weight:900;letter-spacing:0.04em;box-shadow:0 5px 14px rgba(0,0,0,0.4),inset 0 1px 0 rgba(255,255,255,0.12);touch-action:none;transition:transform 0.06s ease,background 0.08s ease}
-.ctrl-btn.wide{width:82px;font-size:15px}
-.ctrl-btn.gas{color:#9dffb0;border-color:rgba(140,255,170,0.75)}
-.ctrl-btn.brake{color:#ffb3b3;border-color:rgba(255,150,150,0.75)}
-.ctrl-btn.hot{background:linear-gradient(180deg,#ffcf5a,#f08a1c);color:#2c150a;border-color:#fff0bd}
-.ctrl-btn.down{transform:translateY(2px) scale(0.96);background:rgba(255,209,102,0.3);color:#fff}
-.ctrl-btn.hot.down{background:linear-gradient(180deg,#ffe08a,#ffb703)}
-.controls-cap{align-self:center;margin-left:4px;font-size:11px;letter-spacing:0.12em;color:rgba(255,233,176,0.7);font-weight:800;text-shadow:0 1px 3px rgba(0,0,0,0.7)}
-#banner{position:absolute;left:50%;top:21%;transform:translate(-50%,-50%) scale(0.9);font-size:44px;font-weight:900;font-style:italic;letter-spacing:0.06em;color:var(--gold);text-shadow:0 4px 0 #2a1408,0 0 26px rgba(255,170,60,0.6);opacity:0;transition:opacity 0.2s ease,transform 0.2s ease;white-space:nowrap}
-#banner.show{opacity:1;transform:translate(-50%,-50%) scale(1)}
-#countdown{position:absolute;left:50%;top:37%;transform:translate(-50%,-50%);font-size:168px;font-weight:900;font-style:italic;line-height:1;color:#ffe9a8;-webkit-text-stroke:5px #2a0f1a;text-shadow:0 10px 0 rgba(12,6,16,0.55),0 0 48px rgba(255,150,60,0.65);opacity:0;transition:opacity 0.08s linear}
-#countdown.show{opacity:1}
-#countdown.go{color:#9dff9c;-webkit-text-stroke-color:#0d3a1c;text-shadow:0 10px 0 rgba(8,30,12,0.5),0 0 52px rgba(120,255,150,0.7)}
-#hud.hud--menu #hud-left,#hud.hud--menu #hud-center,#hud.hud--menu #hud-right,#hud.hud--menu #minimap-panel,#hud.hud--menu #controls,#hud.hud--menu #banner{display:none}
-#hud.hud--countdown #controls{display:none}
-#hud.hud--paused #countdown{display:none}
-#hud.hud--results #hud-right,#hud.hud--results #minimap-panel,#hud.hud--results #controls,#hud.hud--results #banner{display:none}
-#hud.hud--results #countdown{display:none}
-#hud.hud--paused #controls,#hud.hud--paused #banner{display:none}
-.overlay{position:absolute;inset:0;pointer-events:none}
-#menu{pointer-events:auto;background:radial-gradient(120% 90% at 82% 34%,rgba(8,16,34,0) 0%,rgba(8,16,34,0.24) 58%,rgba(5,9,20,0.82) 100%),linear-gradient(90deg,rgba(5,9,20,0.94) 0%,rgba(5,9,20,0.82) 34%,rgba(5,9,20,0.34) 60%,rgba(5,9,20,0.1) 100%);display:flex;align-items:center}
-.menu-inner{width:min(600px,52vw);margin-left:clamp(28px,5vw,78px);padding:14px 0 10px;display:flex;flex-direction:column;gap:14px}
-.eyebrow{font-family:var(--font-display);font-size:14px;font-weight:800;letter-spacing:0.32em;color:var(--gold);text-transform:uppercase;text-shadow:0 2px 8px rgba(0,0,0,0.6)}
-.title{margin:0;font-family:var(--font-display);font-size:clamp(58px,7.4vw,104px);font-weight:900;font-style:italic;line-height:0.86;letter-spacing:-0.02em}
-.title .t1{color:#fff6df;text-shadow:0 6px 0 #7e1b2a,0 0 34px rgba(255,170,70,0.45)}
-.title .t2{color:var(--gold);text-shadow:0 6px 0 #7e1b2a,0 0 34px rgba(255,170,70,0.55);margin-left:0.14em}
-.tagline{margin:0;font-size:16.5px;line-height:1.45;color:rgba(255,244,222,0.9);max-width:520px;text-shadow:0 2px 6px rgba(0,0,0,0.7)}
-#btn-start{pointer-events:auto;cursor:pointer;align-self:flex-start;display:inline-flex;align-items:center;gap:14px;padding:15px 34px 15px 30px;border-radius:999px;font-family:var(--font-display);font-size:30px;font-weight:900;letter-spacing:0.06em;color:#2c150a;background:linear-gradient(180deg,#ffe9a8 0%,#ffc93a 46%,#f08a1c 100%);border:3px solid #fff6dc;box-shadow:0 10px 0 #8a3d0c,0 18px 34px rgba(0,0,0,0.45),0 0 40px rgba(255,170,60,0.35);transition:transform 0.1s ease,box-shadow 0.1s ease,filter 0.12s ease;animation:pulseGlow 2.2s ease-in-out infinite}
-#btn-start .arrow{font-size:26px;transform:translateY(-1px)}
-#btn-start:hover{filter:brightness(1.06);transform:translateY(-1px)}
-#btn-start:active{transform:translateY(4px);box-shadow:0 5px 0 #8a3d0c,0 8px 20px rgba(0,0,0,0.45)}
-@keyframes pulseGlow{0%,100%{box-shadow:0 10px 0 #8a3d0c,0 18px 34px rgba(0,0,0,0.45),0 0 34px rgba(255,170,60,0.3)}
-50%{box-shadow:0 10px 0 #8a3d0c,0 18px 34px rgba(0,0,0,0.45),0 0 54px rgba(255,190,90,0.6)}
-}
-.start-note{font-size:12.5px;font-weight:700;letter-spacing:0.12em;color:rgba(255,233,176,0.72);margin-top:-4px}
-.legend{display:flex;gap:10px;flex-wrap:wrap}
-.legend-item{display:flex;align-items:center;gap:8px;padding:5px 10px 5px 6px;border-radius:12px;background:rgba(10,17,34,0.78);border:1px solid rgba(255,209,102,0.36)}
-.legend-item canvas{width:34px;height:34px;display:block}
-.legend-item b{display:block;font-family:var(--font-display);font-size:13px;font-weight:900;letter-spacing:0.03em;color:#fff4d6}
-.legend-item span{display:block;font-size:10.5px;color:rgba(255,233,176,0.72);letter-spacing:0.03em}
-.help{margin-top:2px;padding:11px 14px;border-radius:14px;background:rgba(8,14,28,0.74);border:1px solid rgba(140,180,220,0.24);font-size:12.5px;line-height:1.65;color:rgba(236,244,255,0.88)}
-.help b{font-family:var(--font-display);color:var(--gold-soft);letter-spacing:0.04em}
-.help kbd{display:inline-block;min-width:22px;padding:1px 6px;margin:0 1px;border-radius:5px;background:rgba(255,255,255,0.1);border:1px solid rgba(255,255,255,0.2);border-bottom-width:2px;font-family:var(--font-display);font-size:11px;font-weight:800;color:#fff;text-align:center}
-.menu-foot{font-size:11px;letter-spacing:0.1em;color:rgba(200,220,240,0.55);text-transform:uppercase}
-#pause{display:flex;align-items:center;justify-content:center;background:rgba(5,9,20,0.62);pointer-events:auto}
-.pause-card{width:380px;padding:26px 28px 24px;text-align:center;display:flex;flex-direction:column;gap:12px}
-.pause-card h2{margin:0;font-family:var(--font-display);font-size:44px;font-weight:900;font-style:italic;color:var(--gold);text-shadow:0 4px 0 rgba(0,0,0,0.45);letter-spacing:0.04em}
-.pause-card p{margin:0 0 4px;font-size:13px;color:rgba(255,244,222,0.8)}
-.big-btn{pointer-events:auto;cursor:pointer;padding:12px 20px;border-radius:13px;font-family:var(--font-display);font-size:20px;font-weight:900;letter-spacing:0.06em;color:#2c150a;background:linear-gradient(180deg,#ffe9a8,#ffc21a);border:2px solid #fff6dc;box-shadow:0 5px 0 #8a3d0c,0 10px 22px rgba(0,0,0,0.4);transition:transform 0.08s ease,filter 0.1s ease}
-.big-btn:hover{filter:brightness(1.06)}
-.big-btn:active{transform:translateY(3px);box-shadow:0 2px 0 #8a3d0c}
-.ghost-btn{pointer-events:auto;cursor:pointer;padding:9px 16px;border-radius:999px;font-family:var(--font-display);font-size:14px;font-weight:800;letter-spacing:0.1em;color:var(--gold-soft);background:rgba(14,24,46,0.85);border:1.5px solid rgba(255,209,102,0.5)}
-.ghost-btn:hover{background:rgba(34,48,78,0.92)}
-.pause-row{display:flex;gap:8px;justify-content:center}
-#results{pointer-events:none}
-.results-card{pointer-events:auto;position:absolute;right:24px;top:96px;width:486px;padding:16px 18px 16px;border-radius:20px;background:linear-gradient(180deg,rgba(13,22,42,0.96),rgba(8,13,28,0.96));border:2px solid rgba(255,209,102,0.72);box-shadow:0 22px 54px rgba(0,0,0,0.62),0 0 40px rgba(255,170,60,0.2),inset 0 1px 0 rgba(255,255,255,0.1);animation:resultsIn 0.34s cubic-bezier(0.2,1.2,0.3,1)}
-@keyframes resultsIn{0%{transform:translateX(40px);opacity:0}
-100%{transform:translateX(0);opacity:1}
-}
-.results-head{display:flex;align-items:flex-end;justify-content:space-between;gap:10px;padding-bottom:9px;border-bottom:1.5px solid rgba(255,209,102,0.32)}
-.results-kicker{font-family:var(--font-display);font-size:12px;font-weight:800;letter-spacing:0.24em;color:rgba(255,233,176,0.72)}
-#results-title{margin:2px 0 0;font-family:var(--font-display);font-size:40px;font-weight:900;font-style:italic;line-height:1;color:var(--gold);text-shadow:0 3px 0 rgba(0,0,0,0.5),0 0 22px rgba(255,180,70,0.4)}
-#results-title .place{color:#fff6df}
-.results-meta{text-align:right;font-size:11.5px;letter-spacing:0.1em;color:rgba(255,233,176,0.72);font-weight:700;line-height:1.5}
-.results-meta b{display:block;font-family:var(--font-display);font-size:18px;font-weight:900;color:#fff5e1;letter-spacing:0.02em}
-.results-cols,.result-row{display:grid;grid-template-columns:34px 14px 1fr 118px;align-items:center;gap:8px}
-.results-cols{padding:8px 8px 5px;font-family:var(--font-display);font-size:10.5px;font-weight:800;letter-spacing:0.16em;color:rgba(255,233,176,0.64)}
-.results-cols .right{text-align:right}
-#results-table{display:flex;flex-direction:column;gap:3px}
-.result-row{padding:4px 8px;border-radius:9px;background:rgba(255,255,255,0.045);font-family:var(--font-display);font-size:17px;font-weight:800;color:#f2f6ff}
-.result-row .pos{font-size:19px;font-weight:900;color:var(--gold-soft)}
-.result-row .chip{width:12px;height:22px;border-radius:5px;box-shadow:0 0 0 1.5px rgba(255,255,255,0.65),0 2px 6px rgba(0,0,0,0.4)}
-.result-row .rname{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.result-row .rname small{margin-left:6px;font-size:10px;font-weight:800;letter-spacing:0.1em;color:var(--gold);vertical-align:middle}
-.result-row .rtime{text-align:right;font-variant-numeric:tabular-nums;font-size:15.5px;font-weight:800;color:rgba(236,244,255,0.9)}
-.result-row.first{background:rgba(255,209,102,0.15)}
-.result-row.player{background:linear-gradient(90deg,rgba(41,217,255,0.22),rgba(41,217,255,0.08));box-shadow:inset 0 0 0 1.5px rgba(41,217,255,0.7)}
-.results-actions{display:flex;align-items:center;gap:10px;margin-top:12px}
-#btn-again{flex:1;padding:11px 18px;font-size:21px}
-#results-note{margin-top:8px;text-align:center;font-size:11px;letter-spacing:0.08em;color:rgba(200,220,240,0.62)}
-@media(max-width:1040px){.menu-inner{width:62vw}
-.results-card{width:420px}
-.item-meta{min-width:120px}
-}
-@media(max-height:640px){.menu-inner{gap:9px}
-#btn-start{padding:11px 28px;font-size:26px}
-.help{font-size:11.5px;line-height:1.5}
-}
+  :root {
+    --ink: #0a1020;
+    --panel: rgba(9, 15, 30, 0.84);
+    --panel-solid: #0c1528;
+    --gold: #ffd166;
+    --gold-soft: #ffe9b0;
+    --cream: #fff5e1;
+    --red: #ef3b4a;
+    --amber: #ffb703;
+    --cyan: #29d9ff;
+    --font-display: "Trebuchet MS", "Segoe UI", system-ui, -apple-system, sans-serif;
+    --font-body: "Segoe UI", "Trebuchet MS", system-ui, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0; height: 100%; overflow: hidden;
+    background: #070d1a; color: var(--cream);
+    font-family: var(--font-body);
+    -webkit-font-smoothing: antialiased;
+    user-select: none; -webkit-user-select: none;
+  }
+  button { font-family: inherit; color: inherit; }
+  #stage { position: fixed; inset: 0; overflow: hidden; }
+  #game { position: absolute; inset: 0; width: 100%; height: 100%; display: block; background: #081120; }
+  .hidden { display: none !important; }
+  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+  /* ---------------- HUD ---------------- */
+  #hud { position: absolute; inset: 0; pointer-events: none; font-family: var(--font-display); }
+  .panel {
+    background: var(--panel);
+    border: 1.5px solid rgba(255, 209, 102, 0.55);
+    border-radius: 16px;
+    box-shadow: 0 8px 26px rgba(2, 6, 14, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(2px);
+  }
+  .sub { font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(255, 233, 176, 0.72); font-weight: 700; }
+
+  #hud-left { position: absolute; left: 20px; top: 18px; padding: 10px 18px 11px; min-width: 196px; }
+  .lap-line { display: flex; align-items: baseline; gap: 10px; }
+  .lap-line .cap { font-size: 19px; font-weight: 900; letter-spacing: 0.16em; color: var(--gold); }
+  #lap-value { font-size: 48px; line-height: 1; font-weight: 900; font-style: italic; color: var(--cream); text-shadow: 0 3px 0 rgba(0, 0, 0, 0.45); font-variant-numeric: tabular-nums; }
+  .timer-line { display: flex; align-items: center; gap: 8px; margin-top: 2px; }
+  #timer { font-size: 23px; font-weight: 800; color: #fff; font-variant-numeric: tabular-nums; letter-spacing: 0.04em; text-shadow: 0 2px 0 rgba(0, 0, 0, 0.5); }
+  #lap-best { margin-top: 2px; font-size: 11px; color: rgba(255, 233, 176, 0.68); }
+  #lap-value.pulse { animation: lapPulse 0.5s ease-out; }
+  @keyframes lapPulse { 0% { color: var(--gold); transform: scale(1.22); } 100% { color: var(--cream); transform: scale(1); } }
+
+  #hud-center { position: absolute; left: 50%; top: 16px; transform: translateX(-50%); padding: 8px 26px 9px; text-align: center; }
+  .pos-row { display: flex; align-items: baseline; justify-content: center; gap: 7px; }
+  #position-value { font-size: 50px; line-height: 1; font-weight: 900; font-style: italic; color: var(--gold); text-shadow: 0 3px 0 rgba(0, 0, 0, 0.45), 0 0 18px rgba(255, 180, 70, 0.35); }
+  .pos-of { font-size: 22px; font-weight: 800; color: rgba(255, 245, 225, 0.78); }
+  #position-sub { margin-top: 1px; font-size: 11px; }
+
+  #hud-right { position: absolute; right: 20px; top: 18px; display: flex; flex-direction: column; align-items: flex-end; gap: 8px; }
+  .item-panel { padding: 9px 13px 10px; display: flex; flex-direction: column; gap: 7px; }
+  #item-card { display: flex; align-items: center; gap: 11px; min-width: 244px; }
+  #item-icon { width: 72px; height: 72px; flex: 0 0 72px; border-radius: 13px; background: radial-gradient(circle at 50% 45%, rgba(255, 196, 92, 0.28), rgba(10, 16, 32, 0.9) 70%); border: 1.5px solid rgba(255, 209, 102, 0.45); }
+  .item-meta { display: flex; flex-direction: column; gap: 3px; min-width: 152px; }
+  #item-name { font-size: 21px; font-weight: 900; letter-spacing: 0.02em; color: #fff; line-height: 1.05; text-shadow: 0 2px 0 rgba(0, 0, 0, 0.45); }
+  #item-name.rolling { color: var(--gold); }
+  #item-hint { font-size: 11px; letter-spacing: 0.08em; color: rgba(255, 233, 176, 0.75); }
+  .roll-bar { height: 6px; border-radius: 99px; background: rgba(255, 255, 255, 0.10); overflow: hidden; }
+  #item-roll-fill { display: block; height: 100%; width: 0%; border-radius: 99px; background: linear-gradient(90deg, var(--amber), #fff1b8); transition: width 0.05s linear; }
+  .mini-buttons { display: flex; gap: 7px; pointer-events: auto; }
+  .chip-btn {
+    pointer-events: auto; cursor: pointer; border-radius: 999px; padding: 6px 12px;
+    font-size: 12px; font-weight: 800; letter-spacing: 0.1em;
+    background: rgba(9, 15, 30, 0.86); color: var(--gold-soft);
+    border: 1.5px solid rgba(255, 209, 102, 0.5);
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.35);
+    transition: transform 0.08s ease, background 0.12s ease;
+  }
+  .chip-btn:hover { background: rgba(34, 48, 78, 0.92); }
+  .chip-btn:active, .chip-btn.down { transform: translateY(1px) scale(0.97); background: rgba(255, 209, 102, 0.22); }
+
+  .minimap-panel { position: absolute; right: 20px; bottom: 18px; padding: 8px 9px 7px; }
+  #minimap { display: block; width: 232px; height: 160px; border-radius: 9px; background: rgba(5, 10, 20, 0.55); }
+  .minimap-cap { margin-top: 4px; text-align: center; font-size: 10px; font-weight: 800; letter-spacing: 0.2em; color: rgba(255, 233, 176, 0.72); }
+
+  #controls { position: absolute; left: 20px; bottom: 18px; display: flex; align-items: flex-end; gap: 8px; pointer-events: auto; }
+  .ctrl-btn {
+    pointer-events: auto; cursor: pointer; width: 54px; height: 54px; border-radius: 15px;
+    background: rgba(10, 17, 34, 0.88); color: var(--gold-soft);
+    border: 2px solid rgba(255, 209, 102, 0.75);
+    font-size: 19px; font-weight: 900; letter-spacing: 0.04em;
+    box-shadow: 0 5px 14px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+    touch-action: none; transition: transform 0.06s ease, background 0.08s ease;
+  }
+  .ctrl-btn.wide { width: 82px; font-size: 15px; }
+  .ctrl-btn.gas { color: #9dffb0; border-color: rgba(140, 255, 170, 0.75); }
+  .ctrl-btn.brake { color: #ffb3b3; border-color: rgba(255, 150, 150, 0.75); }
+  .ctrl-btn.hot { background: linear-gradient(180deg, #ffcf5a, #f08a1c); color: #2c150a; border-color: #fff0bd; }
+  .ctrl-btn.down { transform: translateY(2px) scale(0.96); background: rgba(255, 209, 102, 0.3); color: #fff; }
+  .ctrl-btn.hot.down { background: linear-gradient(180deg, #ffe08a, #ffb703); }
+  .controls-cap { align-self: center; margin-left: 4px; font-size: 11px; letter-spacing: 0.12em; color: rgba(255, 233, 176, 0.7); font-weight: 800; text-shadow: 0 1px 3px rgba(0, 0, 0, 0.7); }
+
+  #banner {
+    position: absolute; left: 50%; top: 21%; transform: translate(-50%, -50%) scale(0.9);
+    font-size: 44px; font-weight: 900; font-style: italic; letter-spacing: 0.06em;
+    color: var(--gold); text-shadow: 0 4px 0 #2a1408, 0 0 26px rgba(255, 170, 60, 0.6);
+    opacity: 0; transition: opacity 0.2s ease, transform 0.2s ease; white-space: nowrap;
+  }
+  #banner.show { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+
+  #countdown {
+    position: absolute; left: 50%; top: 37%; transform: translate(-50%, -50%);
+    font-size: 168px; font-weight: 900; font-style: italic; line-height: 1;
+    color: #ffe9a8;
+    -webkit-text-stroke: 5px #2a0f1a;
+    text-shadow: 0 10px 0 rgba(12, 6, 16, 0.55), 0 0 48px rgba(255, 150, 60, 0.65);
+    opacity: 0; transition: opacity 0.08s linear;
+  }
+  #countdown.show { opacity: 1; }
+  #countdown.go { color: #9dff9c; -webkit-text-stroke-color: #0d3a1c; text-shadow: 0 10px 0 rgba(8, 30, 12, 0.5), 0 0 52px rgba(120, 255, 150, 0.7); }
+
+  #hud.hud--menu #hud-left, #hud.hud--menu #hud-center, #hud.hud--menu #hud-right,
+  #hud.hud--menu #minimap-panel, #hud.hud--menu #controls, #hud.hud--menu #banner { display: none; }
+  #hud.hud--countdown #controls { display: none; }
+  #hud.hud--paused #countdown { display: none; }
+  #hud.hud--results #hud-right, #hud.hud--results #minimap-panel, #hud.hud--results #controls,
+  #hud.hud--results #banner { display: none; }
+  #hud.hud--results #countdown { display: none; }
+  #hud.hud--paused #controls, #hud.hud--paused #banner { display: none; }
+
+  /* ---------------- overlays ---------------- */
+  .overlay { position: absolute; inset: 0; pointer-events: none; }
+
+  #menu {
+    pointer-events: auto;
+    background:
+      radial-gradient(120% 90% at 82% 34%, rgba(8, 16, 34, 0) 0%, rgba(8, 16, 34, 0.24) 58%, rgba(5, 9, 20, 0.82) 100%),
+      linear-gradient(90deg, rgba(5, 9, 20, 0.94) 0%, rgba(5, 9, 20, 0.82) 34%, rgba(5, 9, 20, 0.34) 60%, rgba(5, 9, 20, 0.1) 100%);
+    display: flex; align-items: center;
+  }
+  .menu-inner { width: min(600px, 52vw); margin-left: clamp(28px, 5vw, 78px); padding: 14px 0 10px; display: flex; flex-direction: column; gap: 14px; }
+  .eyebrow { font-family: var(--font-display); font-size: 14px; font-weight: 800; letter-spacing: 0.32em; color: var(--gold); text-transform: uppercase; text-shadow: 0 2px 8px rgba(0, 0, 0, 0.6); }
+  .title { margin: 0; font-family: var(--font-display); font-size: clamp(58px, 7.4vw, 104px); font-weight: 900; font-style: italic; line-height: 0.86; letter-spacing: -0.02em; }
+  .title .t1 { color: #fff6df; text-shadow: 0 6px 0 #7e1b2a, 0 0 34px rgba(255, 170, 70, 0.45); }
+  .title .t2 { color: var(--gold); text-shadow: 0 6px 0 #7e1b2a, 0 0 34px rgba(255, 170, 70, 0.55); margin-left: 0.14em; }
+  .tagline { margin: 0; font-size: 16.5px; line-height: 1.45; color: rgba(255, 244, 222, 0.9); max-width: 520px; text-shadow: 0 2px 6px rgba(0, 0, 0, 0.7); }
+  #btn-start {
+    pointer-events: auto; cursor: pointer; align-self: flex-start;
+    display: inline-flex; align-items: center; gap: 14px;
+    padding: 15px 34px 15px 30px; border-radius: 999px;
+    font-family: var(--font-display); font-size: 30px; font-weight: 900; letter-spacing: 0.06em;
+    color: #2c150a; background: linear-gradient(180deg, #ffe9a8 0%, #ffc93a 46%, #f08a1c 100%);
+    border: 3px solid #fff6dc;
+    box-shadow: 0 10px 0 #8a3d0c, 0 18px 34px rgba(0, 0, 0, 0.45), 0 0 40px rgba(255, 170, 60, 0.35);
+    transition: transform 0.1s ease, box-shadow 0.1s ease, filter 0.12s ease;
+    animation: pulseGlow 2.2s ease-in-out infinite;
+  }
+  #btn-start .arrow { font-size: 26px; transform: translateY(-1px); }
+  #btn-start:hover { filter: brightness(1.06); transform: translateY(-1px); }
+  #btn-start:active { transform: translateY(4px); box-shadow: 0 5px 0 #8a3d0c, 0 8px 20px rgba(0, 0, 0, 0.45); }
+  @keyframes pulseGlow { 0%, 100% { box-shadow: 0 10px 0 #8a3d0c, 0 18px 34px rgba(0, 0, 0, 0.45), 0 0 34px rgba(255, 170, 60, 0.3); } 50% { box-shadow: 0 10px 0 #8a3d0c, 0 18px 34px rgba(0, 0, 0, 0.45), 0 0 54px rgba(255, 190, 90, 0.6); } }
+  .start-note { font-size: 12.5px; font-weight: 700; letter-spacing: 0.12em; color: rgba(255, 233, 176, 0.72); margin-top: -4px; }
+  .legend { display: flex; gap: 10px; flex-wrap: wrap; }
+  .legend-item { display: flex; align-items: center; gap: 8px; padding: 5px 10px 5px 6px; border-radius: 12px; background: rgba(10, 17, 34, 0.78); border: 1px solid rgba(255, 209, 102, 0.36); }
+  .legend-item canvas { width: 34px; height: 34px; display: block; }
+  .legend-item b { display: block; font-family: var(--font-display); font-size: 13px; font-weight: 900; letter-spacing: 0.03em; color: #fff4d6; }
+  .legend-item span { display: block; font-size: 10.5px; color: rgba(255, 233, 176, 0.72); letter-spacing: 0.03em; }
+  .help { margin-top: 2px; padding: 11px 14px; border-radius: 14px; background: rgba(8, 14, 28, 0.74); border: 1px solid rgba(140, 180, 220, 0.24); font-size: 12.5px; line-height: 1.65; color: rgba(236, 244, 255, 0.88); }
+  .help b { font-family: var(--font-display); color: var(--gold-soft); letter-spacing: 0.04em; }
+  .help kbd { display: inline-block; min-width: 22px; padding: 1px 6px; margin: 0 1px; border-radius: 5px; background: rgba(255, 255, 255, 0.1); border: 1px solid rgba(255, 255, 255, 0.2); border-bottom-width: 2px; font-family: var(--font-display); font-size: 11px; font-weight: 800; color: #fff; text-align: center; }
+  .menu-foot { font-size: 11px; letter-spacing: 0.1em; color: rgba(200, 220, 240, 0.55); text-transform: uppercase; }
+
+  #pause { display: flex; align-items: center; justify-content: center; background: rgba(5, 9, 20, 0.62); pointer-events: auto; }
+  .pause-card { width: 380px; padding: 26px 28px 24px; text-align: center; display: flex; flex-direction: column; gap: 12px; }
+  .pause-card h2 { margin: 0; font-family: var(--font-display); font-size: 44px; font-weight: 900; font-style: italic; color: var(--gold); text-shadow: 0 4px 0 rgba(0, 0, 0, 0.45); letter-spacing: 0.04em; }
+  .pause-card p { margin: 0 0 4px; font-size: 13px; color: rgba(255, 244, 222, 0.8); }
+  .big-btn {
+    pointer-events: auto; cursor: pointer; padding: 12px 20px; border-radius: 13px;
+    font-family: var(--font-display); font-size: 20px; font-weight: 900; letter-spacing: 0.06em;
+    color: #2c150a; background: linear-gradient(180deg, #ffe9a8, #ffc21a);
+    border: 2px solid #fff6dc; box-shadow: 0 5px 0 #8a3d0c, 0 10px 22px rgba(0, 0, 0, 0.4);
+    transition: transform 0.08s ease, filter 0.1s ease;
+  }
+  .big-btn:hover { filter: brightness(1.06); }
+  .big-btn:active { transform: translateY(3px); box-shadow: 0 2px 0 #8a3d0c; }
+  .ghost-btn {
+    pointer-events: auto; cursor: pointer; padding: 9px 16px; border-radius: 999px;
+    font-family: var(--font-display); font-size: 14px; font-weight: 800; letter-spacing: 0.1em;
+    color: var(--gold-soft); background: rgba(14, 24, 46, 0.85); border: 1.5px solid rgba(255, 209, 102, 0.5);
+  }
+  .ghost-btn:hover { background: rgba(34, 48, 78, 0.92); }
+  .pause-row { display: flex; gap: 8px; justify-content: center; }
+
+  #results { pointer-events: none; }
+  .results-card {
+    pointer-events: auto; position: absolute; right: 24px; top: 96px; width: 486px;
+    padding: 16px 18px 16px; border-radius: 20px;
+    background: linear-gradient(180deg, rgba(13, 22, 42, 0.96), rgba(8, 13, 28, 0.96));
+    border: 2px solid rgba(255, 209, 102, 0.72);
+    box-shadow: 0 22px 54px rgba(0, 0, 0, 0.62), 0 0 40px rgba(255, 170, 60, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+    animation: resultsIn 0.34s cubic-bezier(0.2, 1.2, 0.3, 1);
+  }
+  @keyframes resultsIn { 0% { transform: translateX(40px); opacity: 0; } 100% { transform: translateX(0); opacity: 1; } }
+  .results-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 10px; padding-bottom: 9px; border-bottom: 1.5px solid rgba(255, 209, 102, 0.32); }
+  .results-kicker { font-family: var(--font-display); font-size: 12px; font-weight: 800; letter-spacing: 0.24em; color: rgba(255, 233, 176, 0.72); }
+  #results-title { margin: 2px 0 0; font-family: var(--font-display); font-size: 40px; font-weight: 900; font-style: italic; line-height: 1; color: var(--gold); text-shadow: 0 3px 0 rgba(0, 0, 0, 0.5), 0 0 22px rgba(255, 180, 70, 0.4); }
+  #results-title .place { color: #fff6df; }
+  .results-meta { text-align: right; font-size: 11.5px; letter-spacing: 0.1em; color: rgba(255, 233, 176, 0.72); font-weight: 700; line-height: 1.5; }
+  .results-meta b { display: block; font-family: var(--font-display); font-size: 18px; font-weight: 900; color: #fff5e1; letter-spacing: 0.02em; }
+  .results-cols, .result-row { display: grid; grid-template-columns: 34px 14px 1fr 118px; align-items: center; gap: 8px; }
+  .results-cols { padding: 8px 8px 5px; font-family: var(--font-display); font-size: 10.5px; font-weight: 800; letter-spacing: 0.16em; color: rgba(255, 233, 176, 0.64); }
+  .results-cols .right { text-align: right; }
+  #results-table { display: flex; flex-direction: column; gap: 3px; }
+  .result-row { padding: 4px 8px; border-radius: 9px; background: rgba(255, 255, 255, 0.045); font-family: var(--font-display); font-size: 17px; font-weight: 800; color: #f2f6ff; }
+  .result-row .pos { font-size: 19px; font-weight: 900; color: var(--gold-soft); }
+  .result-row .chip { width: 12px; height: 22px; border-radius: 5px; box-shadow: 0 0 0 1.5px rgba(255, 255, 255, 0.65), 0 2px 6px rgba(0, 0, 0, 0.4); }
+  .result-row .rname { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .result-row .rname small { margin-left: 6px; font-size: 10px; font-weight: 800; letter-spacing: 0.1em; color: var(--gold); vertical-align: middle; }
+  .result-row .rtime { text-align: right; font-variant-numeric: tabular-nums; font-size: 15.5px; font-weight: 800; color: rgba(236, 244, 255, 0.9); }
+  .result-row.first { background: rgba(255, 209, 102, 0.15); }
+  .result-row.player { background: linear-gradient(90deg, rgba(41, 217, 255, 0.22), rgba(41, 217, 255, 0.08)); box-shadow: inset 0 0 0 1.5px rgba(41, 217, 255, 0.7); }
+  .results-actions { display: flex; align-items: center; gap: 10px; margin-top: 12px; }
+  #btn-again { flex: 1; padding: 11px 18px; font-size: 21px; }
+  #results-note { margin-top: 8px; text-align: center; font-size: 11px; letter-spacing: 0.08em; color: rgba(200, 220, 240, 0.62); }
+
+  @media (max-width: 1040px) {
+    .menu-inner { width: 62vw; }
+    .results-card { width: 420px; }
+    .item-meta { min-width: 120px; }
+  }
+  @media (max-height: 640px) {
+    .menu-inner { gap: 9px; }
+    #btn-start { padding: 11px 28px; font-size: 26px; }
+    .help { font-size: 11.5px; line-height: 1.5; }
+  }
 </style>
 </head>
 <body>
 <div id="stage">
-<canvas id="game" aria-label="Lantern GP: a night-market riverside kart race on a stone loop, three laps, eight karts"></canvas>
-<div id="hud" class="hud--menu">
-<section id="hud-left" class="panel" aria-label="Lap counter and race timer">
-<div class="lap-line"><span class="cap">LAP</span><span id="lap-value">1/3</span></div>
-<div class="timer-line"><span id="timer">0:00.00</span></div>
-<div id="lap-best">BEST LAP &mdash;</div>
-</section>
-<section id="hud-center" class="panel" aria-label="Current position">
-<div class="pos-row"><span id="position-value">6th</span><span class="pos-of">/ 8</span></div>
-<div id="position-sub" class="sub">POSITION</div>
-</section>
-<div id="hud-right">
-<section class="panel item-panel" aria-label="Item slot">
-<div id="item-card">
-<canvas id="item-icon" width="144" height="144"></canvas>
-<div class="item-meta">
-<div id="item-name">ITEM SLOT</div>
-<div id="item-hint">Drive through a ? box</div>
-</div>
-</div>
-<div class="roll-bar"><span id="item-roll-fill"></span></div>
-</section>
-<div class="mini-buttons">
-<button id="btn-pause" class="chip-btn" type="button">PAUSE</button>
-<button id="btn-sound" class="chip-btn" type="button">SOUND ON</button>
-<button id="btn-restart" class="chip-btn" type="button">RESTART</button>
-</div>
-</div>
-<section id="minimap-panel" class="panel minimap-panel" aria-label="Track minimap">
-<canvas id="minimap" width="464" height="320"></canvas>
-<div class="minimap-cap">LANTERN GP &middot; 3 LAPS</div>
-</section>
-<div id="controls" aria-label="Mouse controls">
-<button id="btn-gas" class="ctrl-btn gas" type="button" aria-label="Accelerate">&#9650;</button>
-<button id="btn-brake" class="ctrl-btn brake" type="button" aria-label="Brake or reverse">&#9660;</button>
-<button id="btn-left" class="ctrl-btn" type="button" aria-label="Steer left">&#9664;</button>
-<button id="btn-right" class="ctrl-btn" type="button" aria-label="Steer right">&#9654;</button>
-<button id="btn-drift" class="ctrl-btn wide" type="button">DRIFT</button>
-<button id="btn-item" class="ctrl-btn wide hot" type="button">ITEM</button>
-<span class="controls-cap">MOUSE<br>PEDALS</span>
-</div>
-<div id="banner" aria-live="polite"></div>
-<div id="countdown" aria-live="assertive"></div>
-</div>
-<div id="menu" class="overlay">
-<div class="menu-inner">
-<div class="eyebrow">Night-Market Riverside Kart Race</div>
-<h1 class="title"><span class="t1">LANTERN</span><span class="t2">GP</span></h1>
-<p class="tagline">Eight lantern-lit karts. Three laps of stone paving, red-white kerbs and river bridges. Four night-market items &mdash; and a narrow footbridge shortcut that trades nerve for time.</p>
-<button id="btn-start" type="button"><span class="arrow">&#9654;</span>START RACE</button>
-<div class="start-note">OR PRESS ENTER / SPACE &middot; 3 LAPS &middot; 8 KARTS &middot; YOU START 6TH</div>
-<div class="legend">
-<div class="legend-item"><canvas data-item="boost" width="72" height="72"></canvas><div><b>Boost Teapot</b><span>Steam surge, 2 seconds</span></div></div>
-<div class="legend-item"><canvas data-item="shield" width="72" height="72"></canvas><div><b>Shield Lantern</b><span>Blocks the next hit</span></div></div>
-<div class="legend-item"><canvas data-item="umbrella" width="72" height="72"></canvas><div><b>Oil-Paper Umbrella</b><span>Drops a slick behind</span></div></div>
-<div class="legend-item"><canvas data-item="plane" width="72" height="72"></canvas><div><b>Paper Plane</b><span>Homes on the kart ahead</span></div></div>
-</div>
-<div class="help">
-<b>KEYBOARD</b> &nbsp;<kbd>W</kbd><kbd>&#8593;</kbd> accelerate &middot; <kbd>S</kbd><kbd>&#8595;</kbd> brake / reverse &middot; <kbd>A</kbd><kbd>D</kbd> or <kbd>&#8592;</kbd><kbd>&#8594;</kbd> steer<br>
-Hold <kbd>SPACE</kbd> through a corner to drift &mdash; blue, orange, pink sparks charge a bigger mini-turbo on release.<br>
-<kbd>E</kbd> or <kbd>SHIFT</kbd> use item &middot; <kbd>P</kbd> / <kbd>ESC</kbd> pause &middot; <kbd>R</kbd> restart &middot; <kbd>M</kbd> sound<br>
-<b>MOUSE</b> &nbsp;Hold the on-screen <b>&#9650; &#9660;</b> gas/brake, <b>&#9664; &#9654;</b> steering and <b>DRIFT</b> pedals, click <b>ITEM</b>, and use the PAUSE / RESTART / RACE AGAIN buttons.
-</div>
-<div class="menu-foot">Original game, art &amp; synthesized sound &middot; Keep clear of the water &middot; Watch for the amber chevrons</div>
-</div>
-</div>
-<div id="pause" class="overlay hidden">
-<div class="pause-card panel">
-<h2>PAUSED</h2>
-<p>The lanterns will wait. Resume when you are ready.</p>
-<button id="btn-resume" class="big-btn" type="button">RESUME</button>
-<div class="pause-row">
-<button id="btn-pause-restart" class="ghost-btn" type="button">RESTART RACE</button>
-<button id="btn-menu" class="ghost-btn" type="button">MAIN MENU</button>
-</div>
-</div>
-</div>
-<div id="results" class="overlay hidden">
-<div class="results-card">
-<div class="results-head">
-<div>
-<div class="results-kicker">RACE COMPLETE &middot; FINAL STANDINGS</div>
-<h2 id="results-title">1st PLACE</h2>
-</div>
-<div class="results-meta"><b id="results-time">0:00.00</b>YOUR RACE TIME</div>
-</div>
-<div class="results-cols"><span>POS</span><span></span><span>RACER</span><span class="right">TIME / GAP</span></div>
-<div id="results-table"></div>
-<div class="results-actions">
-<button id="btn-again" class="big-btn" type="button">RACE AGAIN</button>
-<button id="btn-results-menu" class="ghost-btn" type="button">MAIN MENU</button>
-</div>
-<div id="results-note">Press Enter or R to race again</div>
-</div>
-</div>
-<p id="status" class="sr-only" role="status" aria-live="polite"></p>
+  <canvas id="game" aria-label="Lantern GP: a night-market riverside kart race on a stone loop, three laps, eight karts"></canvas>
+
+  <div id="hud" class="hud--menu">
+    <section id="hud-left" class="panel" aria-label="Lap counter and race timer">
+      <div class="lap-line"><span class="cap">LAP</span><span id="lap-value">1/3</span></div>
+      <div class="timer-line"><span id="timer">0:00.00</span></div>
+      <div id="lap-best">BEST LAP &mdash;</div>
+    </section>
+
+    <section id="hud-center" class="panel" aria-label="Current position">
+      <div class="pos-row"><span id="position-value">6th</span><span class="pos-of">/ 8</span></div>
+      <div id="position-sub" class="sub">POSITION</div>
+    </section>
+
+    <div id="hud-right">
+      <section class="panel item-panel" aria-label="Item slot">
+        <div id="item-card">
+          <canvas id="item-icon" width="144" height="144"></canvas>
+          <div class="item-meta">
+            <div id="item-name">ITEM SLOT</div>
+            <div id="item-hint">Drive through a ? box</div>
+          </div>
+        </div>
+        <div class="roll-bar"><span id="item-roll-fill"></span></div>
+      </section>
+      <div class="mini-buttons">
+        <button id="btn-pause" class="chip-btn" type="button">PAUSE</button>
+        <button id="btn-sound" class="chip-btn" type="button">SOUND ON</button>
+        <button id="btn-restart" class="chip-btn" type="button">RESTART</button>
+      </div>
+    </div>
+
+    <section id="minimap-panel" class="panel minimap-panel" aria-label="Track minimap">
+      <canvas id="minimap" width="464" height="320"></canvas>
+      <div class="minimap-cap">LANTERN GP &middot; 3 LAPS</div>
+    </section>
+
+    <div id="controls" aria-label="Mouse controls">
+      <button id="btn-gas" class="ctrl-btn gas" type="button" aria-label="Accelerate">&#9650;</button>
+      <button id="btn-brake" class="ctrl-btn brake" type="button" aria-label="Brake or reverse">&#9660;</button>
+      <button id="btn-left" class="ctrl-btn" type="button" aria-label="Steer left">&#9664;</button>
+      <button id="btn-right" class="ctrl-btn" type="button" aria-label="Steer right">&#9654;</button>
+      <button id="btn-drift" class="ctrl-btn wide" type="button">DRIFT</button>
+      <button id="btn-item" class="ctrl-btn wide hot" type="button">ITEM</button>
+      <span class="controls-cap">MOUSE<br>PEDALS</span>
+    </div>
+
+    <div id="banner" aria-live="polite"></div>
+    <div id="countdown" aria-live="assertive"></div>
+  </div>
+
+  <div id="menu" class="overlay">
+    <div class="menu-inner">
+      <div class="eyebrow">Night-Market Riverside Kart Race</div>
+      <h1 class="title"><span class="t1">LANTERN</span><span class="t2">GP</span></h1>
+      <p class="tagline">Eight lantern-lit karts. Three laps of stone paving, red-white kerbs and river bridges. Four night-market items &mdash; and a narrow footbridge shortcut that trades nerve for time.</p>
+      <button id="btn-start" type="button"><span class="arrow">&#9654;</span>START RACE</button>
+      <div class="start-note">OR PRESS ENTER / SPACE &middot; 3 LAPS &middot; 8 KARTS &middot; YOU START 6TH</div>
+      <div class="legend">
+        <div class="legend-item"><canvas data-item="boost" width="72" height="72"></canvas><div><b>Boost Teapot</b><span>Steam surge, 2 seconds</span></div></div>
+        <div class="legend-item"><canvas data-item="shield" width="72" height="72"></canvas><div><b>Shield Lantern</b><span>Blocks the next hit</span></div></div>
+        <div class="legend-item"><canvas data-item="umbrella" width="72" height="72"></canvas><div><b>Oil-Paper Umbrella</b><span>Drops a slick behind</span></div></div>
+        <div class="legend-item"><canvas data-item="plane" width="72" height="72"></canvas><div><b>Paper Plane</b><span>Homes on the kart ahead</span></div></div>
+      </div>
+      <div class="help">
+        <b>KEYBOARD</b> &nbsp;<kbd>W</kbd><kbd>&#8593;</kbd> accelerate &middot; <kbd>S</kbd><kbd>&#8595;</kbd> brake / reverse &middot; <kbd>A</kbd><kbd>D</kbd> or <kbd>&#8592;</kbd><kbd>&#8594;</kbd> steer<br>
+        Hold <kbd>SPACE</kbd> through a corner to drift &mdash; blue, orange, pink sparks charge a bigger mini-turbo on release.<br>
+        <kbd>E</kbd> or <kbd>SHIFT</kbd> use item &middot; <kbd>P</kbd> / <kbd>ESC</kbd> pause &middot; <kbd>R</kbd> restart &middot; <kbd>M</kbd> sound<br>
+        <b>MOUSE</b> &nbsp;Hold the on-screen <b>&#9650; &#9660;</b> gas/brake, <b>&#9664; &#9654;</b> steering and <b>DRIFT</b> pedals, click <b>ITEM</b>, and use the PAUSE / RESTART / RACE AGAIN buttons.
+      </div>
+      <div class="menu-foot">Original game, art &amp; synthesized sound &middot; Keep clear of the water &middot; Watch for the amber chevrons</div>
+    </div>
+  </div>
+
+  <div id="pause" class="overlay hidden">
+    <div class="pause-card panel">
+      <h2>PAUSED</h2>
+      <p>The lanterns will wait. Resume when you are ready.</p>
+      <button id="btn-resume" class="big-btn" type="button">RESUME</button>
+      <div class="pause-row">
+        <button id="btn-pause-restart" class="ghost-btn" type="button">RESTART RACE</button>
+        <button id="btn-menu" class="ghost-btn" type="button">MAIN MENU</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="results" class="overlay hidden">
+    <div class="results-card">
+      <div class="results-head">
+        <div>
+          <div class="results-kicker">RACE COMPLETE &middot; FINAL STANDINGS</div>
+          <h2 id="results-title">1st PLACE</h2>
+        </div>
+        <div class="results-meta"><b id="results-time">0:00.00</b>YOUR RACE TIME</div>
+      </div>
+      <div class="results-cols"><span>POS</span><span></span><span>RACER</span><span class="right">TIME / GAP</span></div>
+      <div id="results-table"></div>
+      <div class="results-actions">
+        <button id="btn-again" class="big-btn" type="button">RACE AGAIN</button>
+        <button id="btn-results-menu" class="ghost-btn" type="button">MAIN MENU</button>
+      </div>
+      <div id="results-note">Press Enter or R to race again</div>
+    </div>
+  </div>
+
+  <p id="status" class="sr-only" role="status" aria-live="polite"></p>
 </div>
 </body>
 </html>

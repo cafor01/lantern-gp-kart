@@ -126,11 +126,8 @@ All modules use relative ES imports only; nothing in `game/` references an `http
 library, an external font, image or audio file.
 
 **Source formatting.** The files under `game/js/` and the stylesheet in `game/index.html` are stored
-compacted — syntax and whitespace minified by Bun without renaming anything, with every top-level
-statement and `export` placed on its own line — so all fourteen source files stay inside make.fun's
-160 KiB dossier text budget without any file being left out of the judge's source outline. Every
-file, class, function, constant and export keeps its descriptive name, and the compacted code is
-behaviour-identical to the uncompacted sources (the same four screenshots render byte for byte).
+in readable form, exactly as written during development, one job per file with descriptive names
+throughout.
 
 ## Screenshot poses
 
